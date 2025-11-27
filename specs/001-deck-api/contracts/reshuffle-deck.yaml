@@ -1,0 +1,103 @@
+openapi: 3.0.3
+info:
+  title: Deck API - Reshuffle Deck
+  description: Reshuffle remaining cards in a deck
+  version: 1.0.0
+
+paths:
+  /api/decks/{deckId}/reshuffle:
+    put:
+      summary: Reshuffle remaining cards
+      description: |
+        Randomizes the order of all remaining cards in the deck.
+        Does NOT restore previously drawn cards - only shuffles cards still in the deck.
+        Updates the deck version for optimistic locking.
+      operationId: reshuffleDeck
+      tags:
+        - Decks
+      parameters:
+        - name: deckId
+          in: path
+          required: true
+          description: Unique identifier of the deck
+          schema:
+            type: string
+            format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      responses:
+        '200':
+          description: Deck reshuffled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReshuffleResponse'
+              example:
+                message: Deck reshuffled successfully
+                remainingCount: 47
+        '404':
+          description: Deck not found (invalid ID or expired)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: DECK_NOT_FOUND
+                message: Deck with ID 3fa85f64-5717-4562-b3fc-2c963f66afa6 was not found or has expired
+        '422':
+          description: Cannot reshuffle empty deck
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: CANNOT_RESHUFFLE_EMPTY
+                message: Cannot reshuffle deck with 0 cards remaining
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ReshuffleResponse:
+      type: object
+      required:
+        - message
+        - remainingCount
+      properties:
+        message:
+          type: string
+          description: Confirmation message
+          example: Deck reshuffled successfully
+        remainingCount:
+          type: integer
+          description: Number of cards that were reshuffled
+          minimum: 0
+          maximum: 52
+          example: 47
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          enum:
+            - DECK_NOT_FOUND
+            - CANNOT_RESHUFFLE_EMPTY
+            - INTERNAL_ERROR
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          nullable: true

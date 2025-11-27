@@ -1,0 +1,205 @@
+openapi: 3.0.3
+info:
+  title: Deck API - Draw Cards
+  description: Draw one or more cards from a deck
+  version: 1.0.0
+
+paths:
+  /api/decks/{deckId}/draw:
+    post:
+      summary: Draw cards from a deck
+      description: |
+        Removes the specified number of cards from the deck and returns them to the client.
+        Cards are removed from the deck permanently (until reshuffled or deck recreated).
+        Supports drawing 0 cards (returns empty list without modifying deck state).
+      operationId: drawCards
+      tags:
+        - Decks
+      parameters:
+        - name: deckId
+          in: path
+          required: true
+          description: Unique identifier of the deck
+          schema:
+            type: string
+            format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DrawRequest'
+            examples:
+              drawOne:
+                summary: Draw 1 card
+                value:
+                  count: 1
+              drawFive:
+                summary: Draw 5 cards
+                value:
+                  count: 5
+              drawZero:
+                summary: Draw 0 cards (valid edge case)
+                value:
+                  count: 0
+      responses:
+        '200':
+          description: Cards drawn successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DrawResponse'
+              examples:
+                drawnCards:
+                  summary: Successfully drawn 3 cards
+                  value:
+                    drawnCards:
+                      - suit: Hearts
+                        rank: Ace
+                      - suit: Diamonds
+                        rank: King
+                      - suit: Clubs
+                        rank: '7'
+                    remainingCount: 49
+                drawnZero:
+                  summary: Drew 0 cards (no-op)
+                  value:
+                    drawnCards: []
+                    remainingCount: 52
+        '400':
+          description: Invalid request (negative count, count > 52)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: VALIDATION_ERROR
+                message: Validation failed
+                details:
+                  Count:
+                    - Count must be between 0 and 52
+        '404':
+          description: Deck not found (invalid ID or expired)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: DECK_NOT_FOUND
+                message: Deck with ID 3fa85f64-5717-4562-b3fc-2c963f66afa6 was not found or has expired
+        '409':
+          description: Concurrent modification detected (optimistic locking failure)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: CONCURRENT_MODIFICATION
+                message: The deck was modified by another request. Please retry.
+        '422':
+          description: Insufficient cards available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: INSUFFICIENT_CARDS
+                message: Cannot draw 10 cards. Only 5 remaining in deck.
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    DrawRequest:
+      type: object
+      required:
+        - count
+      properties:
+        count:
+          type: integer
+          description: Number of cards to draw from the deck
+          minimum: 0
+          maximum: 52
+          example: 5
+
+    DrawResponse:
+      type: object
+      required:
+        - drawnCards
+        - remainingCount
+      properties:
+        drawnCards:
+          type: array
+          description: List of cards that were drawn
+          items:
+            $ref: '#/components/schemas/CardDto'
+        remainingCount:
+          type: integer
+          description: Number of cards still remaining in the deck after draw
+          minimum: 0
+          maximum: 52
+          example: 47
+
+    CardDto:
+      type: object
+      required:
+        - suit
+        - rank
+      properties:
+        suit:
+          type: string
+          description: Card suit
+          enum:
+            - Hearts
+            - Diamonds
+            - Clubs
+            - Spades
+        rank:
+          type: string
+          description: Card rank
+          enum:
+            - Ace
+            - '2'
+            - '3'
+            - '4'
+            - '5'
+            - '6'
+            - '7'
+            - '8'
+            - '9'
+            - '10'
+            - Jack
+            - Queen
+            - King
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          enum:
+            - VALIDATION_ERROR
+            - DECK_NOT_FOUND
+            - INSUFFICIENT_CARDS
+            - CONCURRENT_MODIFICATION
+            - INTERNAL_ERROR
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: Validation error details
+          nullable: true

@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Deck API - Get Deck
+  description: Retrieves the current state of a deck
+  version: 1.0.0
+
+paths:
+  /api/decks/{deckId}:
+    get:
+      summary: Get deck details
+      description: |
+        Returns the current state of a deck including remaining card count and the list of all remaining cards.
+        Does not modify the deck state.
+      operationId: getDeck
+      tags:
+        - Decks
+      parameters:
+        - name: deckId
+          in: path
+          required: true
+          description: Unique identifier of the deck
+          schema:
+            type: string
+            format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      responses:
+        '200':
+          description: Deck found and returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeckResponse'
+              example:
+                id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                remainingCount: 47
+                remainingCards:
+                  - suit: Hearts
+                    rank: Ace
+                  - suit: Diamonds
+                    rank: King
+                  - suit: Clubs
+                    rank: '7'
+        '404':
+          description: Deck not found (invalid ID or expired)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: DECK_NOT_FOUND
+                message: Deck with ID 3fa85f64-5717-4562-b3fc-2c963f66afa6 was not found or has expired
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    DeckResponse:
+      type: object
+      required:
+        - id
+        - remainingCount
+        - remainingCards
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier of the deck
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        remainingCount:
+          type: integer
+          description: Number of cards remaining in the deck
+          example: 47
+          minimum: 0
+          maximum: 52
+        remainingCards:
+          type: array
+          description: List of all cards currently remaining in the deck
+          items:
+            $ref: '#/components/schemas/CardDto'
+
+    CardDto:
+      type: object
+      required:
+        - suit
+        - rank
+      properties:
+        suit:
+          type: string
+          description: Card suit
+          enum:
+            - Hearts
+            - Diamonds
+            - Clubs
+            - Spades
+          example: Hearts
+        rank:
+          type: string
+          description: Card rank
+          enum:
+            - Ace
+            - '2'
+            - '3'
+            - '4'
+            - '5'
+            - '6'
+            - '7'
+            - '8'
+            - '9'
+            - '10'
+            - Jack
+            - Queen
+            - King
+          example: Ace
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          enum:
+            - DECK_NOT_FOUND
+            - INTERNAL_ERROR
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          nullable: true

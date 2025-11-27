@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Deck API - Create Deck
+  description: Creates a new shuffled standard 52-card deck
+  version: 1.0.0
+
+paths:
+  /api/decks:
+    post:
+      summary: Create a new shuffled deck
+      description: |
+        Generates a new standard 52-card deck with all cards shuffled in random order.
+        Returns a unique deck identifier to use in subsequent operations.
+      operationId: createDeck
+      tags:
+        - Decks
+      responses:
+        '201':
+          description: Deck created successfully
+          headers:
+            Location:
+              description: URL to access the created deck
+              schema:
+                type: string
+                example: /api/decks/3fa85f64-5717-4562-b3fc-2c963f66afa6
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateDeckResponse'
+              example:
+                deckId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                remainingCount: 52
+                createdAt: '2025-11-27T10:30:00Z'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: INTERNAL_ERROR
+                message: An unexpected error occurred while creating the deck
+
+components:
+  schemas:
+    CreateDeckResponse:
+      type: object
+      required:
+        - deckId
+        - remainingCount
+        - createdAt
+      properties:
+        deckId:
+          type: string
+          format: uuid
+          description: Unique identifier for the created deck
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        remainingCount:
+          type: integer
+          description: Number of cards in the deck (always 52 for new deck)
+          example: 52
+          minimum: 52
+          maximum: 52
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC timestamp when the deck was created
+          example: '2025-11-27T10:30:00Z'
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          example: INTERNAL_ERROR
+        message:
+          type: string
+          description: Human-readable error message
+          example: An unexpected error occurred
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: Additional error details (validation errors, etc.)
+          nullable: true

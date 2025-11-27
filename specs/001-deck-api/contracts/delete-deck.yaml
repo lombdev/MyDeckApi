@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Deck API - Delete Deck
+  description: Explicitly discard a deck
+  version: 1.0.0
+
+paths:
+  /api/decks/{deckId}:
+    delete:
+      summary: Delete a deck
+      description: |
+        Explicitly removes a deck from the system.
+        The deck identifier becomes invalid and cannot be used for subsequent operations.
+        Frees up resources immediately rather than waiting for 1-hour expiration.
+      operationId: deleteDeck
+      tags:
+        - Decks
+      parameters:
+        - name: deckId
+          in: path
+          required: true
+          description: Unique identifier of the deck to delete
+          schema:
+            type: string
+            format: uuid
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      responses:
+        '204':
+          description: Deck deleted successfully (no content returned)
+        '404':
+          description: Deck not found (already deleted, invalid ID, or expired)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: DECK_NOT_FOUND
+                message: Deck with ID 3fa85f64-5717-4562-b3fc-2c963f66afa6 was not found or has already been deleted
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code
+          enum:
+            - DECK_NOT_FOUND
+            - INTERNAL_ERROR
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          nullable: true
