@@ -17,21 +17,30 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., C# / .NET 8, Python 3.11, TypeScript 5.x or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., ASP.NET Core, Entity Framework Core, FastAPI, React or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., SQL Server, PostgreSQL, CosmosDB, files or N/A]  
+**Testing**: [e.g., xUnit + FluentAssertions, pytest, Jest or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Windows/Linux server, Azure App Service, Docker, iOS 15+ or NEEDS CLARIFICATION]
 **Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, <200ms p95 response, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable, HTTPS only or NEEDS CLARIFICATION]  
+**Scale/Scope**: [domain-specific, e.g., 10k users, 1M records, 50 endpoints or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-[Gates determined based on constitution file]
+Verify compliance with MyDeckApi Constitution principles:
+
+- [ ] **RESTful API Design**: All endpoints use HTTP verbs correctly, resource-based URLs, proper status codes, consistent naming
+- [ ] **Clean Code & Readability**: Self-documenting names, SRP, methods <30 lines, XML docs for public APIs
+- [ ] **.NET Modern Standards**: .NET 7+, async/await patterns, nullable reference types enabled, modern C# features
+- [ ] **Thorough Automated Testing**: Unit tests for business logic, integration tests for endpoints, contract tests for API schemas, >80% coverage
+- [ ] **Simplicity & No Over-Engineering**: YAGNI applied, no premature abstraction, complexity justified if added
+- [ ] **Consistent Naming & Structure**: PascalCase/camelCase conventions, standard folder structure, Microsoft C# guidelines
+
+_If any violations exist, document in Complexity Tracking section with justification._
 
 ## Project Structure
 
@@ -48,32 +57,48 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
+
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
   for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
+  real paths (e.g., MyDeckApi.Core, MyDeckApi.Tests). The delivered plan must
   not include Option labels.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: Single .NET Web API project (DEFAULT for MyDeckApi)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── Controllers/    # API endpoints
+├── Models/         # Domain entities and DTOs
+├── Services/       # Business logic
+├── Data/           # DbContext, repositories (if needed)
+├── Middleware/     # Custom middleware
+├── Validators/     # FluentValidation validators (if used)
+└── Program.cs      # Application entry point
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── Contract/       # API contract tests
+├── Integration/    # Integration tests (WebApplicationFactory)
+└── Unit/           # Unit tests for services/logic
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [REMOVE IF UNUSED] Option 2: Multi-project .NET solution (when "multiple bounded contexts" detected)
+src/
+├── MyDeckApi.Core/        # Domain models, interfaces
+├── MyDeckApi.Application/ # Business logic, services
+├── MyDeckApi.Infrastructure/ # Data access, external services
+└── MyDeckApi.Api/         # Controllers, Program.cs
+
+tests/
+├── MyDeckApi.Tests.Unit/
+├── MyDeckApi.Tests.Integration/
+└── MyDeckApi.Tests.Contract/
+
+# [REMOVE IF UNUSED] Option 3: Web application with separate frontend (when "React/Angular/Vue" detected)
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
+│   ├── Controllers/
+│   ├── Models/
+│   └── Services/
 └── tests/
 
 frontend/
@@ -98,7 +123,7 @@ directories captured above]
 
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| Violation                  | Why Needed         | Simpler Alternative Rejected Because |
+| -------------------------- | ------------------ | ------------------------------------ |
+| [e.g., 4th project]        | [current need]     | [why 3 projects insufficient]        |
+| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient]  |
