@@ -1,0 +1,6 @@
+@MyDeckApi_HostAddress = http://localhost:5245
+
+GET {{MyDeckApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

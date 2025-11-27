@@ -30,14 +30,14 @@ Single .NET Web API project structure (as per plan.md):
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create .NET 8 Web API project: `dotnet new webapi -n MyDeckApi -f net8.0` with nullable reference types enabled
-- [ ] T002 [P] Create test project: `dotnet new xunit -n MyDeckApi.Tests -f net8.0` in tests/ directory
-- [ ] T003 [P] Add NuGet packages: Swashbuckle.AspNetCore, FluentAssertions, Microsoft.AspNetCore.Mvc.Testing to appropriate projects
-- [ ] T004 [P] Configure .editorconfig for C# 12, enable nullable reference types in MyDeckApi.csproj (`<Nullable>enable</Nullable>`)
-- [ ] T005 [P] Create folder structure: MyDeckApi/Controllers/, MyDeckApi/Models/, MyDeckApi/Services/, tests/Unit/, tests/Integration/
-- [ ] T006 Configure appsettings.json with DeckSettings (ExpirationMinutes: 60, CleanupIntervalMinutes: 5)
-- [ ] T007 [P] Setup Swagger/OpenAPI in Program.cs with XML documentation enabled
-- [ ] T008 [P] Create .gitignore for .NET projects (bin/, obj/, .vs/, etc.)
+- [x] T001 Create .NET 8 Web API project: `dotnet new webapi -n MyDeckApi -f net8.0` with nullable reference types enabled
+- [x] T002 [P] Create test project: `dotnet new xunit -n MyDeckApi.Tests -f net8.0` in tests/ directory
+- [x] T003 [P] Add NuGet packages: Swashbuckle.AspNetCore, FluentAssertions, Microsoft.AspNetCore.Mvc.Testing to appropriate projects
+- [x] T004 [P] Configure .editorconfig for C# 12, enable nullable reference types in MyDeckApi.csproj (`<Nullable>enable</Nullable>`)
+- [x] T005 [P] Create folder structure: MyDeckApi/Controllers/, MyDeckApi/Models/, MyDeckApi/Services/, tests/Unit/, tests/Integration/
+- [x] T006 Configure appsettings.json with DeckSettings (ExpirationMinutes: 60, CleanupIntervalMinutes: 5)
+- [x] T007 [P] Setup Swagger/OpenAPI in Program.cs with XML documentation enabled
+- [x] T008 [P] Create .gitignore for .NET projects (bin/, obj/, .vs/, etc.)
 
 ---
 
@@ -47,15 +47,15 @@ Single .NET Web API project structure (as per plan.md):
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Create Card record in MyDeckApi/Models/Card.cs with Suit and Rank properties, validation constants, GenerateStandardDeck() factory method
-- [ ] T010 Create Deck class in MyDeckApi/Models/Deck.cs with Id, RemainingCards, Version, CreatedAt, LastAccessedAt, CreateNew() factory, DrawCards(), Reshuffle() methods
-- [ ] T011 [P] Create DTOs in MyDeckApi/Models/: CardDto.cs, CreateDeckResponse.cs, DeckResponse.cs, DrawRequest.cs, DrawResponse.cs, ErrorResponse.cs
-- [ ] T012 Create IDeckService interface in MyDeckApi/Services/IDeckService.cs with all 5 operation signatures (CreateDeckAsync, GetDeckAsync, DrawCardsAsync, ReshuffleDeckAsync, DeleteDeckAsync)
-- [ ] T013 Implement DeckService in MyDeckApi/Services/DeckService.cs with ConcurrentDictionary storage and optimistic locking via TryUpdate
-- [ ] T014 Implement DeckExpirationService (IHostedService) in MyDeckApi/Services/DeckExpirationService.cs with PeriodicTimer (5 min interval)
-- [ ] T015 Register services in Program.cs: AddSingleton<IDeckService, DeckService>, AddHostedService<DeckExpirationService>
-- [ ] T016 [P] Configure global exception handling middleware in Program.cs returning ErrorResponse for unhandled exceptions
-- [ ] T017 [P] Configure CORS policy in Program.cs for development (if needed)
+- [x] T009 Create Card record in MyDeckApi/Models/Card.cs with Suit and Rank properties, validation constants, GenerateStandardDeck() factory method
+- [x] T010 Create Deck class in MyDeckApi/Models/Deck.cs with Id, RemainingCards, Version, CreatedAt, LastAccessedAt, CreateNew() factory, DrawCards(), Reshuffle() methods
+- [x] T011 [P] Create DTOs in MyDeckApi/Models/: CardDto.cs, CreateDeckResponse.cs, DeckResponse.cs, DrawRequest.cs, DrawResponse.cs, ErrorResponse.cs
+- [x] T012 Create IDeckService interface in MyDeckApi/Services/IDeckService.cs with all 5 operation signatures (CreateDeckAsync, GetDeckAsync, DrawCardsAsync, ReshuffleDeckAsync, DeleteDeckAsync)
+- [x] T013 Implement DeckService in MyDeckApi/Services/DeckService.cs with ConcurrentDictionary storage and optimistic locking via TryUpdate
+- [x] T014 Implement DeckExpirationService (IHostedService) in MyDeckApi/Services/DeckExpirationService.cs with PeriodicTimer (5 min interval)
+- [x] T015 Register services in Program.cs: AddSingleton<IDeckService, DeckService>, AddHostedService<DeckExpirationService>
+- [x] T016 [P] Configure global exception handling middleware in Program.cs returning ErrorResponse for unhandled exceptions
+- [x] T017 [P] Configure CORS policy in Program.cs for development (if needed)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -69,16 +69,16 @@ Single .NET Web API project structure (as per plan.md):
 
 ### Tests for User Story 1 (REQUIRED) ⚠️
 
-- [ ] T018 [P] [US1] Unit test for Card.GenerateStandardDeck() in tests/Unit/CardTests.cs - verify 52 cards, all suits/ranks present
-- [ ] T019 [P] [US1] Unit test for Deck.CreateNew() in tests/Unit/DeckTests.cs - verify shuffled, unique ID, version=1, timestamps set
-- [ ] T020 [P] [US1] Unit test for DeckService.CreateDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck added to storage, returns correct response
-- [ ] T021 [US1] Integration test for POST /api/decks in tests/Integration/CreateDeckTests.cs using WebApplicationFactory - verify 201 status, Location header, response structure
+- [x] T018 [P] [US1] Unit test for Card.GenerateStandardDeck() in tests/Unit/CardTests.cs - verify 52 cards, all suits/ranks present
+- [x] T019 [P] [US1] Unit test for Deck.CreateNew() in tests/Unit/DeckTests.cs - verify shuffled, unique ID, version=1, timestamps set
+- [x] T020 [P] [US1] Unit test for DeckService.CreateDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck added to storage, returns correct response
+- [x] T021 [US1] Integration test for POST /api/decks in tests/Integration/CreateDeckTests.cs using WebApplicationFactory - verify 201 status, Location header, response structure
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] Implement POST endpoint in MyDeckApi/Controllers/DecksController.cs: CreateDeck() action calling IDeckService.CreateDeckAsync()
-- [ ] T023 [US1] Add XML documentation comments to CreateDeck endpoint describing operation, response codes (201, 500)
-- [ ] T024 [US1] Verify endpoint returns 201 Created with Location header: `/api/decks/{deckId}` and CreateDeckResponse body
+- [x] T022 [US1] Implement POST endpoint in MyDeckApi/Controllers/DecksController.cs: CreateDeck() action calling IDeckService.CreateDeckAsync()
+- [x] T023 [US1] Add XML documentation comments to CreateDeck endpoint describing operation, response codes (201, 500)
+- [x] T024 [US1] Verify endpoint returns 201 Created with Location header: `/api/decks/{deckId}` and CreateDeckResponse body
 
 **Checkpoint**: User Story 1 complete - clients can create decks and receive unique identifiers
 
@@ -92,19 +92,19 @@ Single .NET Web API project structure (as per plan.md):
 
 ### Tests for User Story 2 (REQUIRED) ⚠️
 
-- [ ] T025 [P] [US2] Unit test for Deck.DrawCards() in tests/Unit/DeckTests.cs - verify cards removed, version incremented, LastAccessedAt updated
-- [ ] T026 [P] [US2] Unit test for Deck.DrawCards() edge cases in tests/Unit/DeckTests.cs - draw 0 (success), draw > remaining (exception), draw from empty (exception)
-- [ ] T027 [P] [US2] Unit test for DeckService.DrawCardsAsync() in tests/Unit/DeckServiceTests.cs - verify deck not found, insufficient cards, concurrency conflict scenarios
-- [ ] T028 [US2] Integration test for POST /api/decks/{id}/draw in tests/Integration/DrawCardsTests.cs - verify 200 OK, drawn cards returned, remaining count correct
-- [ ] T029 [US2] Integration test for draw edge cases in tests/Integration/DrawCardsTests.cs - draw 0 (200), draw too many (422), deck not found (404), concurrent draws (409)
+- [x] T025 [P] [US2] Unit test for Deck.DrawCards() in tests/Unit/DeckTests.cs - verify cards removed, version incremented, LastAccessedAt updated
+- [x] T026 [P] [US2] Unit test for Deck.DrawCards() edge cases in tests/Unit/DeckTests.cs - draw 0 (success), draw > remaining (exception), draw from empty (exception)
+- [x] T027 [P] [US2] Unit test for DeckService.DrawCardsAsync() in tests/Unit/DeckServiceTests.cs - verify deck not found, insufficient cards, concurrency conflict scenarios
+- [x] T028 [US2] Integration test for POST /api/decks/{id}/draw in tests/Integration/DrawCardsTests.cs - verify 200 OK, drawn cards returned, remaining count correct
+- [x] T029 [US2] Integration test for draw edge cases in tests/Integration/DrawCardsTests.cs - draw 0 (200), draw too many (422), deck not found (404), concurrent draws (409)
 
 ### Implementation for User Story 2
 
-- [ ] T030 [US2] Implement DrawCardsAsync in DeckService with optimistic locking: get deck, validate count, update via TryUpdate, return 409 on conflict
-- [ ] T031 [US2] Add custom exceptions in MyDeckApi/Models/: DeckNotFoundException.cs, InsufficientCardsException.cs, ConcurrentModificationException.cs
-- [ ] T032 [US2] Implement POST /api/decks/{id}/draw endpoint in DecksController.cs with [Range(0, 52)] validation on DrawRequest.Count
-- [ ] T033 [US2] Add exception handling in controller: 404 for DeckNotFound, 422 for InsufficientCards, 409 for ConcurrentModification, 400 for validation errors
-- [ ] T034 [US2] Add XML documentation to DrawCards endpoint describing parameters, response codes (200, 400, 404, 409, 422, 500)
+- [x] T030 [US2] Implement DrawCardsAsync in DeckService with optimistic locking: get deck, validate count, update via TryUpdate, return 409 on conflict
+- [x] T031 [US2] Add custom exceptions in MyDeckApi/Models/: DeckNotFoundException.cs, InsufficientCardsException.cs, ConcurrentModificationException.cs
+- [x] T032 [US2] Implement POST /api/decks/{id}/draw endpoint in DecksController.cs with [Range(0, 52)] validation on DrawRequest.Count
+- [x] T033 [US2] Add exception handling in controller: 404 for DeckNotFound, 422 for InsufficientCards, 409 for ConcurrentModification, 400 for validation errors
+- [x] T034 [US2] Add XML documentation to DrawCards endpoint describing parameters, response codes (200, 400, 404, 409, 422, 500)
 
 **Checkpoint**: User Story 2 complete - clients can draw cards with proper validation and concurrency handling
 
@@ -118,16 +118,16 @@ Single .NET Web API project structure (as per plan.md):
 
 ### Tests for User Story 3 (REQUIRED) ⚠️
 
-- [ ] T035 [P] [US3] Unit test for DeckService.GetDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck found, not found throws exception, LastAccessedAt updated
-- [ ] T036 [US3] Integration test for GET /api/decks/{id} in tests/Integration/GetDeckTests.cs - verify 200 OK, response includes count and full card list
-- [ ] T037 [US3] Integration test for GET deck edge cases in tests/Integration/GetDeckTests.cs - deck not found (404), expired deck (404)
+- [x] T035 [P] [US3] Unit test for DeckService.GetDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck found, not found throws exception, LastAccessedAt updated
+- [x] T036 [US3] Integration test for GET /api/decks/{id} in tests/Integration/GetDeckTests.cs - verify 200 OK, response includes count and full card list
+- [x] T037 [US3] Integration test for GET deck edge cases in tests/Integration/GetDeckTests.cs - deck not found (404), expired deck (404)
 
 ### Implementation for User Story 3
 
-- [ ] T038 [US3] Implement GetDeckAsync in DeckService: retrieve deck from storage, update LastAccessedAt, return DeckResponse DTO
-- [ ] T039 [US3] Implement GET /api/decks/{id} endpoint in DecksController.cs calling IDeckService.GetDeckAsync()
-- [ ] T040 [US3] Add exception handling for DeckNotFoundException returning 404 with ErrorResponse
-- [ ] T041 [US3] Add XML documentation to GetDeck endpoint describing response structure and status codes (200, 404, 500)
+- [x] T038 [US3] Implement GetDeckAsync in DeckService: retrieve deck from storage, update LastAccessedAt, return DeckResponse DTO
+- [x] T039 [US3] Implement GET /api/decks/{id} endpoint in DecksController.cs calling IDeckService.GetDeckAsync()
+- [x] T040 [US3] Add exception handling for DeckNotFoundException returning 404 with ErrorResponse
+- [x] T041 [US3] Add XML documentation to GetDeck endpoint describing response structure and status codes (200, 404, 500)
 
 **Checkpoint**: User Story 3 complete - clients can query deck state for game logic decisions
 
@@ -141,17 +141,17 @@ Single .NET Web API project structure (as per plan.md):
 
 ### Tests for User Story 4 (REQUIRED) ⚠️
 
-- [ ] T042 [P] [US4] Unit test for Deck.Reshuffle() in tests/Unit/DeckTests.cs - verify cards shuffled, version incremented, LastAccessedAt updated, count unchanged
-- [ ] T043 [P] [US4] Unit test for DeckService.ReshuffleDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck not found throws exception, empty deck handled
-- [ ] T044 [US4] Integration test for PUT /api/decks/{id}/reshuffle in tests/Integration/ReshuffleDeckTests.cs - verify 200 OK, confirmation message, remaining count
-- [ ] T045 [US4] Integration test for reshuffle edge cases in tests/Integration/ReshuffleDeckTests.cs - deck not found (404), empty deck (422)
+- [x] T042 [P] [US4] Unit test for Deck.Reshuffle() in tests/Unit/DeckTests.cs - verify cards shuffled, version incremented, LastAccessedAt updated, count unchanged
+- [x] T043 [P] [US4] Unit test for DeckService.ReshuffleDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck not found throws exception, empty deck handled
+- [x] T044 [US4] Integration test for PUT /api/decks/{id}/reshuffle in tests/Integration/ReshuffleDeckTests.cs - verify 200 OK, confirmation message, remaining count
+- [x] T045 [US4] Integration test for reshuffle edge cases in tests/Integration/ReshuffleDeckTests.cs - deck not found (404), empty deck (422)
 
 ### Implementation for User Story 4
 
-- [ ] T046 [US4] Implement ReshuffleDeckAsync in DeckService: get deck, check if empty, call Reshuffle(), return confirmation with remaining count
-- [ ] T047 [US4] Implement PUT /api/decks/{id}/reshuffle endpoint in DecksController.cs calling IDeckService.ReshuffleDeckAsync()
-- [ ] T048 [US4] Add validation for empty deck reshuffle (return 422 Unprocessable Entity)
-- [ ] T049 [US4] Add XML documentation to ReshuffleDeck endpoint describing operation and status codes (200, 404, 422, 500)
+- [x] T046 [US4] Implement ReshuffleDeckAsync in DeckService: get deck, check if empty, call Reshuffle(), return confirmation with remaining count
+- [x] T047 [US4] Implement PUT /api/decks/{id}/reshuffle endpoint in DecksController.cs calling IDeckService.ReshuffleDeckAsync()
+- [x] T048 [US4] Add validation for empty deck reshuffle (return 422 Unprocessable Entity)
+- [x] T049 [US4] Add XML documentation to ReshuffleDeck endpoint describing operation and status codes (200, 404, 422, 500)
 
 **Checkpoint**: User Story 4 complete - clients can reshuffle decks mid-game
 
@@ -165,16 +165,16 @@ Single .NET Web API project structure (as per plan.md):
 
 ### Tests for User Story 5 (REQUIRED) ⚠️
 
-- [ ] T050 [P] [US5] Unit test for DeckService.DeleteDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck removed from storage, idempotent delete (no error on re-delete)
-- [ ] T051 [US5] Integration test for DELETE /api/decks/{id} in tests/Integration/DeleteDeckTests.cs - verify 204 No Content, deck inaccessible after deletion
-- [ ] T052 [US5] Integration test for delete edge cases in tests/Integration/DeleteDeckTests.cs - deck not found (404), double delete (404)
+- [x] T050 [P] [US5] Unit test for DeckService.DeleteDeckAsync() in tests/Unit/DeckServiceTests.cs - verify deck removed from storage, idempotent delete (no error on re-delete)
+- [x] T051 [US5] Integration test for DELETE /api/decks/{id} in tests/Integration/DeleteDeckTests.cs - verify 204 No Content, deck inaccessible after deletion
+- [x] T052 [US5] Integration test for delete edge cases in tests/Integration/DeleteDeckTests.cs - deck not found (404), double delete (404)
 
 ### Implementation for User Story 5
 
-- [ ] T053 [US5] Implement DeleteDeckAsync in DeckService: remove deck from ConcurrentDictionary, return success
-- [ ] T054 [US5] Implement DELETE /api/decks/{id} endpoint in DecksController.cs calling IDeckService.DeleteDeckAsync()
-- [ ] T055 [US5] Handle DeckNotFoundException returning 404 for already-deleted or non-existent decks
-- [ ] T056 [US5] Add XML documentation to DeleteDeck endpoint describing operation and status codes (204, 404, 500)
+- [x] T053 [US5] Implement DeleteDeckAsync in DeckService: remove deck from ConcurrentDictionary, return success
+- [x] T054 [US5] Implement DELETE /api/decks/{id} endpoint in DecksController.cs calling IDeckService.DeleteDeckAsync()
+- [x] T055 [US5] Handle DeckNotFoundException returning 404 for already-deleted or non-existent decks
+- [x] T056 [US5] Add XML documentation to DeleteDeck endpoint describing operation and status codes (204, 404, 500)
 
 **Checkpoint**: User Story 5 complete - clients can explicitly clean up decks
 
@@ -184,21 +184,21 @@ Single .NET Web API project structure (as per plan.md):
 
 **Purpose**: Improvements that affect multiple user stories and final quality assurance
 
-- [ ] T057 [P] Add comprehensive unit tests for DeckExpirationService in tests/Unit/DeckExpirationServiceTests.cs - verify 1-hour expiration logic, cleanup intervals
-- [ ] T058 [P] Add integration test for concurrent access in tests/Integration/ConcurrencyTests.cs - multiple clients creating/drawing from decks simultaneously
-- [ ] T059 [P] Add integration test for deck expiration in tests/Integration/ExpirationTests.cs - verify decks expire after 1 hour, cleanup runs correctly
-- [ ] T060 [P] Add performance tests verifying SC-001 (<500ms deck creation) and SC-002 (<300ms draw) in tests/Integration/PerformanceTests.cs
-- [ ] T061 [P] Verify randomness test for SC-008 in tests/Unit/CardTests.cs - create 100 decks, verify no two have identical order
-- [ ] T062 Code review: Verify all methods <30 lines per constitution principle II
-- [ ] T063 Code review: Verify all public APIs have XML documentation comments per constitution principle II
-- [ ] T064 Code review: Verify async suffix on all async methods per constitution principle VI
-- [ ] T065 Run `dotnet build /p:TreatWarningsAsErrors=true` - fix any analyzer warnings
-- [ ] T066 Run `dotnet test` - verify all tests pass with >80% code coverage
-- [ ] T067 Run `dotnet format --verify-no-changes` - verify code formatting consistency
-- [ ] T068 [P] Update README.md with quickstart instructions, link to specs/001-deck-api/quickstart.md
-- [ ] T069 [P] Add health check endpoint GET /health returning 200 OK for monitoring
-- [ ] T070 Validate against quickstart.md: follow all setup steps, verify all cURL examples work
-- [ ] T071 Final constitution compliance check: verify all 6 principles met (RESTful, Clean Code, .NET Modern, Testing, Simplicity, Naming)
+- [x] T057 [P] Add comprehensive unit tests for DeckExpirationService in tests/Unit/DeckExpirationServiceTests.cs - verify 1-hour expiration logic, cleanup intervals
+- [x] T058 [P] Add integration test for concurrent access in tests/Integration/ConcurrencyTests.cs - multiple clients creating/drawing from decks simultaneously
+- [x] T059 [P] Add integration test for deck expiration in tests/Integration/ExpirationTests.cs - verify decks expire after 1 hour, cleanup runs correctly
+- [x] T060 [P] Add performance tests verifying SC-001 (<500ms deck creation) and SC-002 (<300ms draw) in tests/Integration/PerformanceTests.cs
+- [x] T061 [P] Verify randomness test for SC-008 in tests/Unit/CardTests.cs - create 100 decks, verify no two have identical order
+- [x] T062 Code review: Verify all methods <30 lines per constitution principle II
+- [x] T063 Code review: Verify all public APIs have XML documentation comments per constitution principle II
+- [x] T064 Code review: Verify async suffix on all async methods per constitution principle VI
+- [x] T065 Run `dotnet build /p:TreatWarningsAsErrors=true` - fix any analyzer warnings
+- [x] T066 Run `dotnet test` - verify all tests pass with >80% code coverage
+- [x] T067 Run `dotnet format --verify-no-changes` - verify code formatting consistency
+- [x] T068 [P] Update README.md with quickstart instructions, link to specs/001-deck-api/quickstart.md
+- [x] T069 [P] Add health check endpoint GET /health returning 200 OK for monitoring
+- [x] T070 Validate against quickstart.md: follow all setup steps, verify all cURL examples work
+- [x] T071 Final constitution compliance check: verify all 6 principles met (RESTful, Clean Code, .NET Modern, Testing, Simplicity, Naming)
 
 ---
 
